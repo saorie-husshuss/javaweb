@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Torra — Specialty Coffee Roasters</title>
+  <meta name="description" content="Small-batch specialty coffee, roasted weekly." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Misty mirror background (fixed behind everything) -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__photo"></div>
+    <div class="bg__blob b1"></div>
+    <div class="bg__blob b2"></div>
+    <div class="bg__blob b3"></div>
+    <div class="bg__blob b4"></div>
+    <div class="bg__sheen"></div>
+    <div class="bg__glow"></div>
+  </div>
+
+
+  <!-- Shared SVG symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="bean" viewBox="0 0 100 62">
+      <ellipse cx="50" cy="31" rx="47" ry="28" fill="currentColor" />
+      <path d="M6 36 C 34 18, 62 46, 94 24" stroke="#f2e8d8" stroke-width="4" fill="none" opacity=".35" stroke-linecap="round" />
+    </symbol>
+    <path id="leaf" d="M0 40 C 52 40 72 -10 46 -40 C 30 -58 0 -62 0 -62 C 0 -62 -30 -58 -46 -40 C -72 -10 -52 40 0 40Z" />
+  </svg>
+
+  <!-- Custom cursor -->
+  <div class="cursor" aria-hidden="true"><span></span></div>
+
+  <!-- LOADER -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__top"><span>Torra Coffee Roasters</span><span>Est. 2016</span></div>
+    <div class="loader__word"><span>T</span><span>O</span><span>R</span><span>R</span><span>A</span></div>
+    <div class="loader__bottom"><span class="loader__count">000</span><span>Warming up the roaster</span></div>
+    <div class="loader__bar"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="#top" class="nav__logo mag">Torra<sup>®</sup></a>
+    <ul class="nav__links">
+      <li><a href="#story">Story</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <button class="nav__cart mag" id="cartBtn">Cart <span id="cartCount">0</span></button>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <header class="hero" id="top">
+      <div class="hero__meta">
+        <span>Specialty roasters</span>
+        <span>Small batch</span>
+        <span>Roasted weekly</span>
+      </div>
+
+      <h1 class="hero__title">
+        <span class="line"><span>Roasted</span></span>
+        <span class="line"><span>slow, poured</span></span>
+        <span class="line"><span><em>honest.</em></span></span>
+      </h1>
+
+      <div class="hero__art" data-parallax="-0.5">
+        <svg class="cup-art" viewBox="0 0 600 600" aria-label="Latte art from above">
+          <defs>
+            <radialGradient id="coffee" cx="50%" cy="45%" r="60%">
+              <stop offset="0" stop-color="#b9732f" />
+              <stop offset=".7" stop-color="#8a4a1f" />
+              <stop offset="1" stop-color="#5a2e14" />
+            </radialGradient>
+          </defs>
+          <circle cx="300" cy="300" r="292" fill="#cdb28d" />
+          <circle cx="300" cy="300" r="262" fill="#e6d5ba" />
+          <circle cx="300" cy="300" r="206" fill="#f7f0e4" />
+          <circle cx="300" cy="300" r="182" fill="url(#coffee)" />
+          <g fill="#f6e9d2" transform="translate(0,6)">
+            <use href="#leaf" transform="translate(300,330) scale(1.05)" />
+            <use href="#leaf" transform="translate(300,282) scale(.82)" />
+            <use href="#leaf" transform="translate(300,244) scale(.6)" />
+            <use href="#leaf" transform="translate(300,214) scale(.4)" />
+          </g>
+          <path d="M300 220 L300 392" stroke="#8a4a1f" stroke-width="5" stroke-linecap="round" opacity=".8" />
+        </svg>
+
+        <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="circ" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" /></defs>
+          <text><textPath href="#circ" startOffset="0">Single origin • Roasted weekly • Small batch •</textPath></text>
+        </svg>
+      </div>
+
+      <svg class="hero__bean b1" data-parallax="0.9" viewBox="0 0 100 62"><use href="#bean" /></svg>
+      <svg class="hero__bean b2" data-parallax="-0.7" viewBox="0 0 100 62"><use href="#bean" /></svg>
+      <svg class="hero__bean b3" data-parallax="1.3" viewBox="0 0 100 62"><use href="#bean" /></svg>
+
+      <div class="hero__foot">
+        <p class="hero__sub">Direct-trade beans from small farms, roasted in five-kilo batches and rested until they're ready to pour.</p>
+        <div class="hero__cta">
+          <a href="#shop" class="btn btn--solid mag" data-cursor="Shop">Shop the beans</a>
+          <a href="#story" class="btn btn--line mag">Our story</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+      <div class="marquee__inner">
+        <div class="marquee__row">
+          <span>Single origin</span><i class="dot"></i><span>Roasted weekly</span><i class="dot"></i><span>Direct trade</span><i class="dot"></i><span>Small batch</span><i class="dot"></i>
+          <span>Single origin</span><i class="dot"></i><span>Roasted weekly</span><i class="dot"></i><span>Direct trade</span><i class="dot"></i><span>Small batch</span><i class="dot"></i>
+        </div>
+        <div class="marquee__row" aria-hidden="true">
+          <span>Single origin</span><i class="dot"></i><span>Roasted weekly</span><i class="dot"></i><span>Direct trade</span><i class="dot"></i><span>Small batch</span><i class="dot"></i>
+          <span>Single origin</span><i class="dot"></i><span>Roasted weekly</span><i class="dot"></i><span>Direct trade</span><i class="dot"></i><span>Small batch</span><i class="dot"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORY -->
+    <section class="story" id="story">
+      <div class="story__label rv"><span>(01)</span> The roastery</div>
+
+      <p class="story__text" id="storyText">We started in a garage with a five-kilo roaster and one stubborn belief: great coffee shouldn't be rushed. Every lot is bought directly, roasted in small batches and rested until it's ready. No shortcuts, no burnt notes — just a cup that tastes like where it came from.</p>
+
+      <div class="story__grid">
+        <div class="reveal-img tall" data-cursor="Roastery">
+          <div class="ph ph--roastery"><img data-img="roastery" src="images/roastery.jpg" alt="Coffee roaster working inside the Torra roastery" loading="lazy" decoding="async" /></div>
+          <span class="cap">Roastery, 6am</span>
+        </div>
+        <div class="story__stats">
+          <div class="stat rv"><b data-count="14">0</b><span>partner farms</span></div>
+          <div class="stat rv"><b data-count="5" data-suffix="kg">0</b><span>per batch, never more</span></div>
+          <div class="stat rv"><b data-count="72" data-suffix="h">0</b><span>rest before shipping</span></div>
+        </div>
+        <div class="reveal-img wide" data-cursor="Pour">
+          <div class="ph ph--pour"><img data-img="pour" src="images/pour.jpg" alt="Espresso pouring into a cup" loading="lazy" decoding="async" /></div>
+          <span class="cap">Espresso, 28 seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="shop" id="shop">
+      <div class="shop__head">
+        <div class="story__label rv"><span>(02)</span> The lineup</div>
+        <h2 class="title mask-title">
+          <span class="line"><span>Pick your</span></span>
+          <span class="line"><span><em>roast.</em></span></span>
+        </h2>
+      </div>
+
+      <div class="shop__body">
+        <div class="bag-stage" id="stage" data-cursor="Drag">
+          <svg class="sb sb1" viewBox="0 0 100 62"><use href="#bean" /></svg>
+          <svg class="sb sb2" viewBox="0 0 100 62"><use href="#bean" /></svg>
+          <svg class="sb sb3" viewBox="0 0 100 62"><use href="#bean" /></svg>
+          <div class="bag" id="bag">
+            <div class="bag__crimp"></div>
+            <div class="bag__body">
+              <span class="bag__brand">Torra</span>
+              <div class="bag__label">
+                <small id="bagOrigin">Ethiopia · Guji</small>
+                <strong id="bagName">Alba</strong>
+                <em id="bagRoast">Light roast</em>
+              </div>
+              <span class="bag__weight" id="bagWeight">250g</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-info">
+          <div class="roast-tabs" role="tablist">
+            <button class="roast-btn is-active" data-key="alba" role="tab">Light</button>
+            <button class="roast-btn" data-key="brasa" role="tab">Medium</button>
+            <button class="roast-btn" data-key="noche" role="tab">Dark</button>
+          </div>
+
+          <h3 class="swap" id="infoName">Alba</h3>
+          <p class="swap origin" id="infoOrigin">Ethiopia · Guji · Washed · 2,100m</p>
+          <p class="swap desc" id="infoDesc">Bright and floral. Think jasmine tea, ripe peach and a bergamot finish. Best as a filter or a gentle espresso.</p>
+          <ul class="notes swap" id="infoNotes"></ul>
+
+          <div class="meter-row">
+            <span>Roast level</span>
+            <div class="meter" id="meter"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="size-row">
+            <button class="size-btn is-active" data-size="250g">250g</button>
+            <button class="size-btn" data-size="1kg">1kg</button>
+            <span class="price" id="price">$18</span>
+          </div>
+
+          <button class="btn btn--solid btn--wide mag" id="addBtn" data-cursor="Add">Add to cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS (horizontal) -->
+    <section class="process" id="process">
+      <div class="process__top">
+        <div class="story__label"><span>(03)</span> From farm to cup</div>
+        <div class="process__progress"><i></i></div>
+      </div>
+
+      <div class="process__track">
+        <article class="panel panel--intro">
+          <h2 class="title">Four steps.<br /><em>No shortcuts.</em></h2>
+          <p>Keep scrolling. The bean's journey runs sideways.</p>
+        </article>
+
+        <article class="panel">
+          <span class="panel__num">01</span>
+          <div class="panel__img"><div class="ph ph--beans"><img data-img="beans" src="images/beans.jpg" alt="Coffee beans at the source farm" loading="lazy" decoding="async" /></div></div>
+          <h3>Source</h3>
+          <p>We visit every farm we buy from and pay well above market. Lots are cupped on arrival and only the best make it onto our shelf.</p>
+        </article>
+
+        <article class="panel">
+          <span class="panel__num">02</span>
+          <div class="panel__img"><div class="ph ph--roast"><img data-img="roast" src="images/roast.jpg" alt="Freshly roasted beans in a cooling tray" loading="lazy" decoding="async" /></div></div>
+          <h3>Roast</h3>
+          <p>Five kilos at a time, profiled by hand and by ear. We listen for first crack and stop when the flavour peaks, not a second later.</p>
+        </article>
+
+        <article class="panel panel--tall">
+          <span class="panel__num">03</span>
+          <div class="panel__img"><div class="ph ph--rest"><img data-img="packaging" src="images/packaging.jpg" alt="Torra coffee bags resting before shipping" loading="lazy" decoding="async" /></div></div>
+          <h3>Rest</h3>
+          <p>Fresh coffee needs time to settle. Every bag rests for 72 hours, gets sealed with a one-way valve and ships with its roast date.</p>
+        </article>
+
+        <article class="panel">
+          <span class="panel__num">04</span>
+          <div class="panel__img"><div class="ph ph--latte"><img data-img="latte" src="images/latte.jpg" alt="Latte with rosetta art from above" loading="lazy" decoding="async" /></div></div>
+          <h3>Pour</h3>
+          <p>Grind fresh, weigh everything, pour slowly. Our brew guides are printed on every bag so the cup at home tastes like the one in the shop.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- QUOTE + GALLERY -->
+    <section class="gallery">
+      <blockquote class="quote mask-title">
+        <span class="line"><span>Coffee is a slow conversation</span></span>
+        <span class="line"><span>between the farmer, the roaster</span></span>
+        <span class="line"><span>and <em>you.</em></span></span>
+      </blockquote>
+
+      <div class="strip">
+        <figure class="g g1" data-parallax="0.4"><div class="ph"><img data-img="g1" src="images/g1.jpg" alt="Espresso in a small cup" loading="lazy" decoding="async" /></div><figcaption>Espresso</figcaption></figure>
+        <figure class="g g2" data-parallax="-0.6"><div class="ph"><img data-img="g2" src="images/g2.jpg" alt="Latte art in a ceramic cup" loading="lazy" decoding="async" /></div><figcaption>Latte art</figcaption></figure>
+        <figure class="g g3" data-parallax="0.8"><div class="ph"><img data-img="g3" src="images/g3.jpg" alt="Ceramic coffee cups" loading="lazy" decoding="async" /></div><figcaption>Cups</figcaption></figure>
+        <figure class="g g4" data-parallax="-0.3"><div class="ph"><img data-img="g4" src="images/g4.jpg" alt="Coffee bag and cup together" loading="lazy" decoding="async" /></div><figcaption>Packaging</figcaption></figure>
+        <figure class="g g5" data-parallax="0.6"><div class="ph"><img data-img="g5" src="images/g5.jpg" alt="Close-up of roasted coffee beans" loading="lazy" decoding="async" /></div><figcaption>Beans</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- VISIT / NEWSLETTER -->
+    <section class="visit" id="visit">
+      <h2 class="title mask-title">
+        <span class="line"><span>Come say</span></span>
+        <span class="line"><span><em>hello.</em></span></span>
+      </h2>
+      <div class="visit__cols">
+        <div class="rv">
+          <h4>Café</h4>
+          <p>12 Mabini Street<br />Mon–Sun · 7am – 6pm</p>
+        </div>
+        <div class="rv">
+          <h4>Roast list</h4>
+          <p>New lots and brew tips. One email a month, no spam.</p>
+          <form class="signup" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Thanks ✓';">
+            <input type="email" placeholder="you@email.com" required aria-label="Email" />
+            <button type="submit" class="btn btn--solid mag">Join</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__row">
+      <span>© 2026 Torra Coffee Roasters</span>
+      <span><a href="#">Instagram</a> · <a href="#">TikTok</a> · <a href="#">Wholesale</a></span>
+    </div>
+    <div class="footer__word" aria-hidden="true"><span>T</span><span>O</span><span>R</span><span>R</span><span>A</span></div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
