@@ -219,7 +219,7 @@ body::after {
   overflow: hidden;
 }
 .hero__meta {
-  grid-column: 1 / -1;
+  grid-column: 1; grid-row: 1;
   display: flex; gap: 28px;
   font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600;
   padding-bottom: 14px; border-bottom: 1px solid rgba(36, 20, 13, .2);
@@ -235,13 +235,14 @@ body::after {
 .hero__art {
   grid-column: 2; grid-row: 1 / 4;
   align-self: center; justify-self: center;
-  width: min(44vw, 640px); aspect-ratio: 1;
-  position: relative;
+  width: min(36vw, 520px, calc((100svh - 190px) * .8)); aspect-ratio: 4 / 5;
+  position: relative; z-index: 2;
 }
-.cup-art { width: 100%; height: 100%; filter: drop-shadow(0 40px 50px rgba(36, 20, 13, .28)); }
 .badge {
-  position: absolute; left: -12%; bottom: 6%;
+  position: absolute; left: -12%; bottom: 6%; z-index: 3;
   width: 28%; aspect-ratio: 1;
+  background: var(--cream); border-radius: 50%; padding: 4px;
+  box-shadow: 0 10px 30px -8px rgba(36, 20, 13, .45);
   animation: spin 18s linear infinite;
 }
 .badge text { font: 600 15.5px var(--sans); letter-spacing: .18em; text-transform: uppercase; fill: var(--espresso); }
@@ -250,8 +251,8 @@ body::after {
 
 .hero__bean { position: absolute; z-index: 1; color: var(--espresso); }
 .hero__bean.b1 { width: 84px; left: 46%; top: 22%; transform: rotate(24deg); color: var(--roast); }
-.hero__bean.b2 { width: 56px; left: 8%; bottom: 20%; transform: rotate(-30deg); color: var(--caramel); }
-.hero__bean.b3 { width: 110px; right: 4%; bottom: 8%; transform: rotate(60deg); color: var(--espresso); }
+.hero__bean.b2 { width: 56px; left: 40%; bottom: 17%; transform: rotate(-30deg); color: var(--caramel); }
+.hero__bean.b3 { width: 90px; right: 42%; top: 62%; transform: rotate(60deg); color: var(--espresso); }
 
 .hero__foot {
   grid-column: 1; grid-row: 3;
@@ -452,9 +453,11 @@ body::after {
   .nav { grid-template-columns: 1fr auto; }
   .hero { grid-template-columns: 1fr; grid-template-rows: auto auto auto auto; padding-top: 110px; }
   .hero__title { grid-row: 2; margin: 28px 0; }
-  .hero__art { grid-column: 1; grid-row: 3; width: 86vw; margin: 0 auto 30px; }
+  .hero__art { grid-column: 1; grid-row: 3; width: 80vw; margin: 0 auto 30px; }
   .hero__foot { grid-row: 4; }
   .hero__meta span:nth-child(3) { display: none; }
+  .hero__meta { grid-row: 1; }
+  .hero__bean.b2, .hero__bean.b3 { display: none; }
   .story__grid { grid-template-columns: 1fr; }
   .reveal-img.wide { margin-bottom: 0; }
   .shop__body { grid-template-columns: 1fr; }
@@ -582,3 +585,67 @@ img[data-img="g5"] { object-position: var(--p-g5); }
 .panel:hover .panel__img img { transform: scale(1.08); }
 
 @media (hover: none) { .g .ph::after { display: none; } }
+
+/* ============ 3D LATTE (hero) ============ */
+.latte3d {
+  position: absolute; inset: 0;
+  border-radius: 34px; overflow: hidden;
+  background: radial-gradient(circle at 72% 22%, #4a2c16 0, #231409 46%, #0d0705 100%);
+  box-shadow: 0 50px 80px -30px rgba(36, 20, 13, .65), inset 0 0 0 1px rgba(255, 226, 180, .08);
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.latte3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
+.latte3d.is-ready canvas { opacity: 1; }
+.latte3d::after {           /* soft vignette so the edges melt into the dark */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(8, 4, 2, .5) 100%);
+}
+.latte3d__tag {
+  position: absolute; right: 18px; bottom: 18px; z-index: 2;
+  background: rgba(242, 232, 216, .14); color: var(--cream);
+  border: 1px solid rgba(242, 232, 216, .28);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  padding: 7px 14px; border-radius: 999px; pointer-events: none;
+  transition: opacity .6s, transform .6s var(--out);
+}
+.latte3d.touched .latte3d__tag { opacity: 0; transform: translateY(8px); }
+/* if WebGL isn't available, show your latte photo instead */
+.latte3d.no-webgl { background: url('images/latte.jpg') center / cover no-repeat, #231409; }
+.latte3d.no-webgl canvas, .latte3d.no-webgl .latte3d__tag { display: none; }
+
+/* ============ STORY 3D SCENES (roastery + pour) ============ */
+.scene3d {
+  position: absolute; inset: 0; cursor: grab; overflow: hidden;
+  background: radial-gradient(circle at 70% 18%, #4a2c16 0, #221309 48%, #0c0705 100%);
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+#pourScene { background: repeating-linear-gradient(115deg, transparent 0 70px, rgba(255, 170, 90, .06) 70px 120px), radial-gradient(circle at 24% 30%, #5a2410 0, #2a0e08 50%, #100504 100%); }
+.scene3d.grabbing { cursor: grabbing; }
+.scene3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
+.scene3d.is-ready canvas { opacity: 1; }
+.scene3d::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(8, 4, 2, .5) 100%);
+}
+.scene3d__ctrl { position: absolute; right: 12px; bottom: 12px; z-index: 3; display: flex; gap: 8px; }
+.scene3d__ctrl button {
+  background: rgba(242, 232, 216, .16); color: var(--cream);
+  border: 1px solid rgba(242, 232, 216, .32);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  padding: 8px 16px; border-radius: 999px;
+  transition: background .3s, color .3s, transform .4s var(--out);
+}
+.scene3d__ctrl button:hover { background: var(--caramel); color: var(--espresso); transform: translateY(-2px); }
+.scene3d__text {
+  position: absolute; left: 6%; top: 26%; z-index: 2; pointer-events: none; color: #f6dfb8;
+  display: grid; gap: 6px; transition: opacity .6s, transform .6s var(--out);
+}
+.scene3d__text b { font-family: var(--sans); font-weight: 600; font-size: clamp(1.25rem, 2.5vw, 2.4rem); letter-spacing: .02em; line-height: 1; }
+.scene3d__text span { font-size: clamp(.7rem, 1vw, .9rem); opacity: .85; max-width: 16ch; line-height: 1.35; }
+.scene-card:has(.touched) .scene3d__text { opacity: 0; transform: translateX(-12px); }
+.scene3d.no-webgl#roasteryScene { background: url('images/roastery.jpg') center / cover no-repeat, #221309; }
+.scene3d.no-webgl#pourScene { background: url('images/pour.jpg') center / cover no-repeat, #2a0e08; }
+.scene3d.no-webgl canvas { display: none; }
+.scene-card .cap { z-index: 3; }

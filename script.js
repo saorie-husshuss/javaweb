@@ -101,11 +101,6 @@
     .add(heroIn, 3.5)
     .set('.loader', { display: 'none' });
 
-  /* ---------- HERO: slow rotation of the cup on scroll ---------- */
-  gsap.to('.cup-art', {
-    rotate: 40, ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-  });
 
   /* ---------- PARALLAX ([data-parallax]) ---------- */
   $$('[data-parallax]').forEach((el) => {
@@ -147,6 +142,11 @@
       clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut',
       scrollTrigger: { trigger: box, start: 'top 85%' }
     });
+    const scn = $('.scene3d', box);                 // 3D cards: ease the scene in instead
+    if (scn) {
+      gsap.fromTo(scn, { scale: 1.2 }, { scale: 1, duration: 2, ease: 'expo.out', scrollTrigger: { trigger: box, start: 'top 85%' } });
+    }
+    if (!img) return;
     gsap.fromTo(img, { scale: 1.35 }, {
       scale: 1, duration: 2, ease: 'expo.out',
       scrollTrigger: { trigger: box, start: 'top 85%' }
